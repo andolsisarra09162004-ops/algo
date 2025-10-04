@@ -1,0 +1,33 @@
+ALGORITHM CountSentence
+VAR
+    ch : Strings
+    length, words, vowels : INTEGER
+BEGIN
+    length := 0
+    words := 0
+    vowels := 0
+
+    WRITE("Enter a sentence ending with a dot:")
+    READ(ch)
+
+    WHILE ch <> '.' DO
+        length := length + 1
+
+        IF (ch = 'a') OR (ch = 'e') OR (ch = 'i') OR (ch = 'o') OR (ch = 'u') OR (ch = 'y') OR
+           (ch = 'A') OR (ch = 'E') OR (ch = 'I') OR (ch = 'O') OR (ch = 'U') OR (ch = 'Y') THEN
+            vowels := vowels + 1
+        ENDIF
+
+        IF ch = ' ' THEN
+            words := words + 1
+        ENDIF
+
+        READ(ch)
+    ENDWHILE
+
+    words := words + 1  // Count the last word before the dot
+
+    WRITE("Sentence length = ", length)
+    WRITE("Number of words = ", words)
+    WRITE("Number of vowels = ", vowels)
+END
